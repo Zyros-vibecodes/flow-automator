@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Flow Automator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 320px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f0f1a;
+      color: #e0e0ff;
+      padding: 16px;
+    }
+
+    h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #a78bfa;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h1 span.dot {
+      width: 8px;
+      height: 8px;
+      background: #a78bfa;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    label {
+      font-size: 11px;
+      color: #9ca3af;
+      display: block;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      background: #1e1e2e;
+      border: 1px solid #2d2d4e;
+      color: #e0e0ff;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      border-color: #a78bfa;
+    }
+
+    input[type="number"] {
+      width: 100px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .row > div {
+      flex: 1;
+    }
+
+    button {
+      width: 100%;
+      padding: 9px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    #startBtn {
+      background: #7c3aed;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    #startBtn:hover:not(:disabled) {
+      background: #6d28d9;
+    }
+
+    #stopBtn {
+      background: #991b1b;
+      color: #fff;
+      display: none;
+    }
+
+    #stopBtn:hover {
+      background: #7f1d1d;
+    }
+
+    #statusBox {
+      margin-top: 14px;
+      background: #1e1e2e;
+      border: 1px solid #2d2d4e;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.7;
+      min-height: 60px;
+      color: #c4b5fd;
+    }
+
+    #statusBox .label {
+      color: #6b7280;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .badge {
+      background: #2d2d4e;
+      border-radius: 4px;
+      padding: 1px 7px;
+      font-size: 11px;
+      color: #a78bfa;
+      font-weight: 600;
+    }
+
+    #errorMsg {
+      margin-top: 8px;
+      color: #f87171;
+      font-size: 11px;
+      min-height: 16px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #2d2d4e;
+      margin: 12px 0;
+    }
+
+    #progressBar {
+      height: 4px;
+      background: #2d2d4e;
+      border-radius: 2px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    #progressFill {
+      height: 100%;
+      background: #7c3aed;
+      border-radius: 2px;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <h1><span class="dot"></span> Flow Automator</h1>
+
+  <label for="sheetUrl">Google Sheet URL</label>
+  <input
+    type="text"
+    id="sheetUrl"
+    placeholder="https://docs.google.com/spreadsheets/d/..."
+  />
+
+  <div class="row">
+    <div>
+      <label for="delaySeconds">Batch pause (sec)</label>
+      <input type="number" id="delaySeconds" value="30" min="5" max="3600" />
+    </div>
+  </div>
+
+  <button id="startBtn">&#9654; Start Automation</button>
+  <button id="stopBtn">&#9632; Stop</button>
+
+  <hr class="divider" />
+
+  <div id="statusBox">
+    <div class="label">Status</div>
+    <div class="status-row">
+      <span id="statusText">Idle</span>
+      <span class="badge" id="progressBadge">—</span>
+    </div>
+    <div id="progressBar"><div id="progressFill"></div></div>
+  </div>
+
+  <div id="errorMsg"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
